@@ -8,6 +8,7 @@ public import Mathlib.Data.List.FinRange
 public import Mathlib.Logic.Function.Iterate
 public import Mathlib.NumberTheory.Harmonic.Defs
 public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic
 
 @[expose] public section
 
