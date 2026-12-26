@@ -1,0 +1,33 @@
+{
+  "title": "Exact Harmonic Residual Identity and Universal Proposal Bounds for Gale-Shapley Deferred Acceptance",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving an exact uniform harmonic residual conservation law across all (n!)^n men's preference profiles in Gale-Shapley deferred acceptance for any fixed women's priority profile Q, deriving universal two-sided expected proposal bounds for all n >= 1 and Donald Knuth's (n + 1)*H_n - n lower bound for n <= 2.</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "stable marriage",
+    "Gale-Shapley algorithm",
+    "Donald Knuth",
+    "harmonic numbers",
+    "market design"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/knuth-gale-shapley-harmonic-residual",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Harmonic Residual Identity and Universal Proposal Bounds for Gale-Shapley Deferred Acceptance"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving an exact uniform harmonic residual conservation law across all (n!)^n men's preference profiles in Gale-Shapley deferred acceptance for any fixed women's priority profile Q, deriving universal two-sided expected proposal bounds for all n >= 1 and Donald Knuth's (n + 1)*H_n - n lower bound for n <= 2.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["cs.GT", "math.CO", "econ.TH"]
+  msc2020: ["91B68", "05C70", "68W40"]
+
+sources:
+  - title: "Stable Marriage and Its Relation to Other Combinatorial Problems"
+    authors:
+      - "Donald E. Knuth"
+    id: "https://doi.org/10.1090/crmp/010"
+    type: "book"
+    location: "CRM Proceedings and Lecture Notes, Vol. 10, American Mathematical Society, 1997"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Establishes the exact uniform harmonic residual identity over all men's preference profiles and derives universal proposal expectation bounds."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4.37.1 formalization of KnuthStableMarriage.harmonic_residual, KnuthStableMarriage.expectedProposals_bounds, KnuthStableMarriage.minimum_proposals_le_two using zero sorry,
+    zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Voroshilov Matboy 2.1 (Clean-Room Sol + AST Wire + Paradox & Mutation Verification Gate)"
+      tool_setup: >-
+        Step-by-step zero-drift martingale potential involution over symmetric group transposition pairs along the n^2 deferred-acceptance trajectory.
+      cost:
+        wall_time: "35 minutes"
+        spend_usd: "subscription-based"
+        hardware: "Windows 32 GB verification workstation + Linux 64 GB comparator worker"
+      prompting_notes: "Clean-room specification audit paired with multi-agent invariant construction."
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "None: directly formalizes the exact definitions of the underlying research specification."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified via frozen specification guard and 3-kernel lake comparator (Lean v4.37.1, NanoDa, con-ron)."
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Exact uniform harmonic residual conservation law for Gale-Shapley deferred acceptance"
+      lean: "KnuthStableMarriage.harmonic_residual"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional proof for all n >= 0 and all women's priority profiles Q."
+    - source: "Universal two-sided expected proposal bounds for all n >= 1"
+      lean: "KnuthStableMarriage.expectedProposals_bounds"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional proof via harmonic ratio concavity."
+    - source: "Donald Knuth's (n + 1)*H_n - n lower bound for n <= 2"
+      lean: "KnuthStableMarriage.minimum_proposals_le_two"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional proof."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, Google DeepMind FormalConjectures, leanprover/comparator, and the Palomar Registry maintainers."
