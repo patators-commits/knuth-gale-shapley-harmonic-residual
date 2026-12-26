@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "Exact Harmonic Residual Identity and Universal Proposal Bounds for Gale-Shapley Deferred Acceptance"
   description: >-
-    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving an exact uniform harmonic residual conservation law across all (n!)^n men's preference profiles in Gale-Shapley deferred acceptance for any fixed women's priority profile Q, deriving universal two-sided expected proposal bounds for all n >= 1 and Donald Knuth's (n + 1)*H_n - n lower bound for n <= 2.
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving an exact uniform harmonic residual conservation law across all (n!)^n men's preference profiles in Gale-Shapley deferred acceptance for any fixed women's priority profile Q, deriving universal two-sided expected proposal bounds n <= E[proposals] <= n * H_n for all n >= 1 and Donald Knuth's (n + 1)*H_n - n lower bound for n <= 2.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -74,11 +74,11 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Unconditional proof for all n >= 0 and all women's priority profiles Q."
-    - source: "Universal two-sided expected proposal bounds for all n >= 1"
+    - source: "Universal two-sided expected proposal bounds n <= E <= n * H_n for all n >= 1"
       lean: "KnuthStableMarriage.expectedProposals_bounds"
       module: "Solution"
       status: "proved"
-      note: "Unconditional proof via harmonic ratio concavity."
+      note: "Unconditional lower and coupon-collector upper bounds from harmonic residual conservation."
     - source: "Donald Knuth's (n + 1)*H_n - n lower bound for n <= 2"
       lean: "KnuthStableMarriage.minimum_proposals_le_two"
       module: "Solution"

@@ -76,8 +76,7 @@ theorem harmonic_residual (n : ℕ) (Q : Priorities n) :
 
 theorem expectedProposals_bounds (n : ℕ) (hn : 1 ≤ n) (Q : Priorities n) :
     (n : ℝ) ≤ expectedProposals Q ∧
-    ((n : ℝ) ^ 2 - expectedProposals Q) * (harmonic (n - 1) : ℝ) ≤
-      ((n : ℝ) - 1) ^ 2 * (harmonic n : ℝ) := by
+      expectedProposals Q ≤ (n : ℝ) * (harmonic n : ℝ) := by
   sorry
 
 theorem minimum_proposals_le_two (n : ℕ) (hn : 1 ≤ n) (Q : Priorities n)

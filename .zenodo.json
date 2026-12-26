@@ -1,7 +1,7 @@
 {
   "title": "Exact Harmonic Residual Identity and Universal Proposal Bounds for Gale-Shapley Deferred Acceptance",
   "upload_type": "software",
-  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving an exact uniform harmonic residual conservation law across all (n!)^n men's preference profiles in Gale-Shapley deferred acceptance for any fixed women's priority profile Q, deriving universal two-sided expected proposal bounds for all n >= 1 and Donald Knuth's (n + 1)*H_n - n lower bound for n <= 2.</p>",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving an exact uniform harmonic residual conservation law across all (n!)^n men's preference profiles in Gale-Shapley deferred acceptance for any fixed women's priority profile Q, deriving universal two-sided expected proposal bounds n <= E[proposals] <= n * H_n for all n >= 1 and Donald Knuth's (n + 1)*H_n - n lower bound for n <= 2.</p>",
   "creators": [
     {
       "name": "Voskresenskii, Aleksei",
