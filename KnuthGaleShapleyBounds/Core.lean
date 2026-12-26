@@ -2,7 +2,6 @@ module
 
 public import KnuthGaleShapleyBounds.Defs
 public import Mathlib.Order.Interval.Finset.Fin
-public import Mathlib.Tactic
 
 @[expose] public section
 
@@ -55,7 +54,9 @@ lemma step (p : Profile n) {s : ProposalState n} {m : Fin n}
   change s.next m = k at hi
   subst k
   unfold pick at e
-  simp only [proposalStep, e, dif_pos hk, move, consent]
+  cases h : s.held ((p.manRank m).symm ⟨s.next m, hk⟩) <;>
+    simp only [proposalStep, e, dif_pos hk, move, consent, h] <;>
+    rfl
 
 structure Good (p : Profile n) (s : ProposalState n) : Prop where
   bound : ∀ x, s.next x ≤ n
@@ -416,12 +417,12 @@ lemma cancel (Q : Priorities n) (t : ℕ) (m i j : Fin n) (hij : i ≤ j) :
     · have h₁ := (lt_of_not_ge h).ne'
       have h₂ := (lt_of_not_ge h').ne'
       simp [f, fee, h₁, h₂]
-  have he := E.sum_comp f
+  have he := Equiv.sum_comp E f
   change (∑ P, f (twist P m i j)) = ∑ P, f P at he
   simp_rw [hf] at he
   rw [Finset.sum_neg_distrib] at he
   change (∑ P, f P) = 0
-  linarith
+  linarith only [he]
 
 lemma total (Q : Priorities n) (t : ℕ) :
     (∑ P : Priorities n, potential (run ⟨P, Q⟩ t)) =
@@ -491,8 +492,8 @@ lemma harmonic_ratio (k a : ℕ) (h : k ≤ a) :
     rw [ht, Nat.cast_succ]
     linarith
 
-/-- Universal bounds obtained from the harmonic residual identity. -/
-theorem expectedProposals_bounds (n : ℕ) (hn : 1 ≤ n) (Q : Priorities n) :
+lemma expectedProposals_lower_estimates (n : ℕ) (hn : 1 ≤ n)
+    (Q : Priorities n) :
     (n : ℝ) ≤ expectedProposals Q ∧
     ((n : ℝ) ^ 2 - expectedProposals Q) * (harmonic (n - 1) : ℝ) ≤
       ((n : ℝ) - 1) ^ 2 * (harmonic n : ℝ) := by
@@ -547,6 +548,70 @@ theorem expectedProposals_bounds (n : ℕ) (hn : 1 ≤ n) (Q : Priorities n) :
     field_simp
     linarith only [h₂]
 
+lemma harmonic_cost_bound (n r : ℕ) (hr : r ≤ n) :
+    (r : ℝ) ≤ (n : ℝ) * (H n - H (n - r)) := by
+  induction r with
+  | zero => simp
+  | succ r ih =>
+    have hr' : r ≤ n := by omega
+    have hk : 0 < n - r := by omega
+    have hk' : 0 < ((n - r : ℕ) : ℝ) := by
+      exact_mod_cast hk
+    have hle : ((n - r : ℕ) : ℝ) ≤ (n : ℝ) := by
+      exact_mod_cast Nat.sub_le n r
+    have hone : (1 : ℝ) ≤
+        (n : ℝ) * ((n - r : ℕ) : ℝ)⁻¹ := by
+      rw [← div_eq_mul_inv]
+      exact (le_div_iff₀ hk').mpr (by simpa using hle)
+    have hs := Hstep (n - r) hk
+    rw [show n - r - 1 = n - (r + 1) by omega] at hs
+    have hm := congrArg (fun x : ℝ => (n : ℝ) * x) hs
+    rw [Nat.cast_succ]
+    linarith only [ih hr', hone, hm]
+
+lemma proposals_cost_bound (p : Profile n) :
+    (numProposals p : ℝ) ≤
+      (n : ℝ) * ((n : ℝ) * H n -
+        ∑ m, H (n - (deferredAcceptance p).next m)) := by
+  have g : Good p (deferredAcceptance p) := run_good p (n * n)
+  have hs := Finset.sum_le_sum (s := Finset.univ)
+    (fun m _ => harmonic_cost_bound n
+      ((deferredAcceptance p).next m) (g.bound m))
+  rw [← Finset.mul_sum, Finset.sum_sub_distrib,
+    Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    nsmul_eq_mul] at hs
+  unfold numProposals
+  rw [Nat.cast_sum]
+  exact hs
+
+/-- The uniform coupon-collector upper bound for arbitrary priorities. -/
+theorem expectedProposals_upper (n : ℕ) (Q : Priorities n) :
+    expectedProposals Q ≤ (n : ℝ) * (harmonic n : ℝ) := by
+  letI : Nonempty (Priorities n) := ⟨fun _ => Equiv.refl _⟩
+  have hc : 0 < (Fintype.card (Priorities n) : ℝ) := by
+    exact_mod_cast Fintype.card_pos
+  have hs := Finset.sum_le_sum (s := Finset.univ)
+    (fun P : Priorities n => fun _ => proposals_cost_bound ⟨P, Q⟩)
+  have hr := harmonic_residual n Q
+  change (∑ P : Priorities n, ∑ m,
+    H (n - (deferredAcceptance ⟨P, Q⟩).next m)) =
+      (Fintype.card (Priorities n) : ℝ) * ((n : ℝ) - 1) * H n at hr
+  rw [← Finset.mul_sum, Finset.sum_sub_distrib, hr,
+    Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hs
+  unfold expectedProposals
+  apply (div_le_iff₀ hc).mpr
+  change (∑ P : Priorities n, (numProposals ⟨P, Q⟩ : ℝ)) ≤
+    (n : ℝ) * H n * (Fintype.card (Priorities n) : ℝ)
+  exact hs.trans (le_of_eq (by ring))
+
+/-- Universal lower and upper bounds for the expected proposal count. -/
+theorem expectedProposals_bounds (n : ℕ) (hn : 1 ≤ n)
+    (Q : Priorities n) :
+    (n : ℝ) ≤ expectedProposals Q ∧
+      expectedProposals Q ≤ (n : ℝ) * (harmonic n : ℝ) := by
+  exact ⟨(expectedProposals_lower_estimates n hn Q).1,
+    expectedProposals_upper n Q⟩
+
 noncomputable def excess (p : Profile n) : ℝ :=
   ((n : ℝ) + 1) *
     ((n : ℝ) * H n -
@@ -584,7 +649,7 @@ lemma minimum_proposals_iff (Q : Priorities n) :
 theorem minimum_proposals_le_two (n : ℕ) (hn : 1 ≤ n) (Q : Priorities n)
     (h₂ : n ≤ 2) :
     (n + 1 : ℝ) * (harmonic n : ℝ) - n ≤ expectedProposals Q := by
-  obtain ⟨ha, hb⟩ := expectedProposals_bounds n hn Q
+  obtain ⟨ha, hb⟩ := expectedProposals_lower_estimates n hn Q
   interval_cases n <;>
     norm_num [harmonic, Finset.sum_range_succ] at ha hb ⊢ <;>
     linarith
